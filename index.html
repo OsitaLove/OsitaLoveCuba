@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Osita Love Cuba</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffffff, #c8a2c8);
+      color: #4a004a;
+      animation: fadeIn 2s ease-in;
+    }
+    header {
+      text-align: center;
+      padding: 50px;
+      background-image: url('https://i.imgur.com/Njx7KPo.png');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      animation: slideDown 1.5s ease-in-out;
+      position: relative;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 2px 2px 5px #000;
+    }
+    header p {
+      font-size: 1.5em;
+      margin-top: 10px;
+      text-shadow: 1px 1px 3px #000;
+    }
+    /* Cuenta regresiva arriba derecha */
+    #countdown {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.85);
+      padding: 10px 15px;
+      border-radius: 8px;
+      color: #800080;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    section {
+      padding: 40px;
+      text-align: center;
+      animation: fadeUp 1.5s ease-in-out;
+    }
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #800080;
+    }
+    .personajes, .paquetes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      padding: 20px;
+      width: 250px;
+      transition: transform 0.3s;
+      animation: bounceIn 1s;
+    }
+    .card:hover {
+      transform: scale(1.08) rotate(1deg);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .card button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #ff69b4;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .card button:hover {
+      background: #800080;
+    }
+    #carrito {
+      background: #f8e6f8;
+      padding: 20px;
+      border-top: 3px solid #800080;
+      text-align: left;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeUp 1.5s ease-in-out;
+    }
+    #carrito ul {
+      list-style: none;
+      padding: 0;
+    }
+    #carrito li {
+      margin: 5px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      animation: fadeIn 0.5s;
+    }
+    #carrito li button {
+      background: #ff4d4d;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #carrito li button:hover {
+      background: #800000;
+    }
+    #contactar {
+      display: block;
+      margin-top: 20px;
+      padding: 15px;
+      background: #ff69b4;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      animation: pulse 2s infinite;
+    }
+    #contactar:hover {
+      background: #800080;
+    }
+    .contacto {
+      background: #f8e6f8;
+      padding: 30px;
+      border-top: 3px solid #800080;
+      text-align: center;
+    }
+    .contacto p {
+      font-size: 1.2em;
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      border-radius: 10px;
+      animation: zoomIn 0.5s;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    /* Botón flotante WhatsApp (abajo izquierda) */
+   .whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  left: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  text-align: center;
+  box-shadow: 2px 2px 5px #000;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
+    }
+    /* Animaciones */
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes fadeUp { from {transform:translateY(30px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+    @keyframes slideDown { from {transform:translateY(-50px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+    @keyframes bounceIn { 0%{transform:scale(0.5);} 60%{transform:scale(1.1);} 100%{transform:scale(1);} }
+    @keyframes zoomIn { from {transform:scale(0.5);opacity:0;} to {transform:scale(1);opacity:1;} }
+    @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+  </style>
+</head>
+<body>
+  <!-- Clausulas y Catalogo San Valentin -->
+  <section>
+    <h2>Osita Love Clausulas y Catalogo San Valentin</h2>
+    <div class="personajes">
+      <div class="card">
+        <img src="https://i.imgur.com/hudnI0T.jpeg" alt="Clausula de Cancelacion" onclick="ampliarImagen(this.src)">
+        <h3>Clausula de Cancelacion</h3>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/YuDD8b5.jpeg" alt="Catalogo" onclick="ampliarImagen(this.src)">
+        <h3>Osita Love Catalogo</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ofertas 14 de Febrero -->
+  <section>
+    <h2>Ofertas 14 de Febrero</h2>
+    <div class="paquetes">
+      <div class="card"><img src="https://i.imgur.com/i8DKqeU.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 1</h3><p>Precio: $60</p><button onclick="agregarCarrito('Paquete 1 - $60')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/QMhwB1E.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 2</h3><p>Precio: $120</p><button onclick="agregarCarrito('Paquete 2 - $120')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/S8iuyik.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 3</h3><p>Precio: $60</p><button onclick="agregarCarrito('Paquete 3 - $60')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/iJ0uKqi.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 4</h3><p>Precio: $80</p><button onclick="agregarCarrito('Paquete 4 - $80')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/QpBQk4j.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 5</h3><p>Precio: Contactar</p><button onclick="agregarCarrito('Paquete 5 - Contactar')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/RBR07au.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 6</h3><p>Precio: $70</p><button onclick="agregarCarrito('Paquete 6 - $70')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/kjs21T6.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 7</h3><p>Precio: $50</p><button onclick="agregarCarrito('Paquete 7 - $50')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/kovfRMW.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 8</h3><p>Precio: $80</p><button onclick="agregarCarrito('Paquete 8 - $80')">Agregar</button></div>
+      <div class="card"><img src="https://i.imgur.com/WhhJ0lI.jpeg" onclick="ampliarImagen(this.src)"><h3>Paquete 9</h3><p>Precio: $80</p><button onclick="agregarCarrito('Paquete 9 - $80')">Agregar</button></div>
+    </div>
+  </section>
+
+  <!-- Carrito -->
+  <section id="carrito">
+    <h2>Carrito de Compras</h2>
+    <ul id="listaCarrito"></ul>
+    <a id="contactar" href="#" target="_blank">Contactar por WhatsApp</a>
+  </section>
+
+  <!-- Contacto -->
+  <section class="contacto">
+    <h2>Contacto</h2>
+    <p>WhatsApp: +13052822608</p>
+    <p>Instagram: <a href="https://instagram.com/_osita_love_" target="_blank">@_Osita_Love</a></p>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <span class="close" onclick="cerrarModal()">&times;</span>
+    <img class="modal-content" id="imagenAmpliada">
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/13052822608?text=Hola,%20quiero%20una%20sorpresa%20con%20Osita%20Love" 
+     class="whatsapp-float" target="_blank">
+	  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+	  alt="WhatsApp" style="width:35px;height:35px;margin-top:12px;">
+ </a>
+
+  <script>
+    let carrito = [];
+
+    function agregarCarrito(producto) {
+      carrito.push(producto);
+      mostrarCarrito();
+    }
+
+    function eliminarCarrito(index) {
+      carrito.splice(index, 1);
+      mostrarCarrito();
+    }
+
+    function mostrarCarrito() {
+      const lista = document.getElementById('listaCarrito');
+      lista.innerHTML = '';
+      carrito.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        const btn = document.createElement('button');
+        btn.textContent = "Eliminar";
+        btn.onclick = () => eliminarCarrito(index);
+        li.appendChild(btn);
+        lista.appendChild(li);
+      });
+
+      const mensaje = encodeURIComponent("Hola, quiero comprar:\n" + carrito.join("\n"));
+      document.getElementById('contactar').href = "https://wa.me/13052822608?text=" + mensaje;
+    }
+
+    function ampliarImagen(src) {
+      const modal = document.getElementById("modal");
+      const img = document.getElementById("imagenAmpliada");
+      modal.style.display = "block";
+      img.src = src;
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    // Cuenta regresiva (San Valentín 2026)
+    const targetDate = new Date("Feb 14, 2026 00:00:00").getTime();
+    const countdown = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+      if (distance < 0) {
+        clearInterval(countdown);
+        document.getElementById("timer").innerHTML = "¡Llegó el día del amor! ??";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
